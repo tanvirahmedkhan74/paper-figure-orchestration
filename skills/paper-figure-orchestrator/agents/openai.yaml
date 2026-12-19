@@ -1,0 +1,5 @@
+interface:
+  display_name: "Paper Figure Orchestrator"
+  short_description: "Design, audit & build editable draw.io paper figures"
+  brand_color: "#0F766E"
+  default_prompt: "Use $paper-figure-orchestrator to inspect this paper's PDF and .tex files, plan and audit publication-grade editable draw.io figures without altering prose, and integrate them cleanly."
