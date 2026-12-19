@@ -87,6 +87,18 @@ paper-figure-orchestration/
 
 ## Installation
 
+### Option 0: Let Your AI Agent Set It Up (Recommended)
+
+Open **Antigravity**, **Claude Code**, **Codex**, **OpenCode**, or **Cursor** and paste:
+
+```text
+Follow SETUP.md from https://github.com/tanvirahmedkhan74/paper-figure-orchestration.git
+to install and verify `paper-figure-orchestrator` for this harness (check draw.io,
+LaTeX, pdftoppm, pdfinfo, python3, and Pillow without altering system packages or paper files).
+```
+
+See **[SETUP.md](./SETUP.md)** for the full universal setup prompt, per-IDE guidelines, and verification checklist.
+
 ### Option 1: One-Command Installer
 
 Clone this repo, then install globally (all paper projects) or per-project:
