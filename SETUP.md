@@ -64,7 +64,7 @@ Steps:
 - **Paths**: `~/.claude/skills/paper-figure-orchestrator` (global) | `<repo>/.claude/skills/paper-figure-orchestrator` (project)
 - **IDE specifics**:
   - Discovers `SKILL.md` automatically; invoke explicitly via `/paper-figure-orchestrator` or by describing a paper-figure task.
-  - If an image generation MCP tool is not configured, Claude Code can still run the entire planning, 2026 style study, Gate A audit, editable `.drawio` production, visual critique, and LaTeX prose-diff workflow using user-supplied reference images or crisp inline SVG icons.
+  - If an image generation MCP tool is not configured, Claude Code can still run the entire planning, current-year style study, Gate A audit, editable `.drawio` production, visual critique, and LaTeX prose-diff workflow using user-supplied reference images or crisp inline SVG icons.
 - **Short prompt**:
   > Install `paper-figure-orchestrator` for Claude Code from `https://github.com/tanvirahmedkhan74/paper-figure-orchestration.git` using `bash scripts/install.sh --tool claude --scope global`. Verify `SKILL.md`, script syntax, and local tools (`drawio`, LaTeX, `pdftoppm`, `pdfinfo`, `python3`, Pillow) without modifying system packages or any paper files.
 
