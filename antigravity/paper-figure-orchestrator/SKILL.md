@@ -3,11 +3,11 @@ name: paper-figure-orchestrator
 description: >-
   Orchestrates end-to-end redesign, creation, auditing, and LaTeX integration of
   academic paper figures and method diagrams using editable draw.io vectors,
-  AI reference exploration, 2026 top-venue design study, and strict zero-prose-edit
-  enforcement. Use when asked to inspect a paper's PDF/Overleaf .tex files and
-  improve, design, generate, audit, or place publication-grade figures/diagrams.
-  Do not use for editing paper prose or generating ad-hoc statistical plots from
-  arbitrary CSVs outside a paper-figure workflow.
+  AI reference exploration, current-year top-venue visual study, and strict
+  zero-prose-edit enforcement. Use when asked to inspect a paper's PDF/Overleaf
+  .tex files and improve, design, generate, audit, or place publication-grade
+  figures/diagrams. Do not use for editing paper prose or generating ad-hoc
+  statistical plots from arbitrary CSVs outside a paper-figure workflow.
 ---
 
 # Paper Figure Orchestrator (Antigravity)
@@ -26,16 +26,16 @@ Designed for **Gemini 4 Neon (`xhigh` effort)** with `Model: "inherit"` subagent
 
 ## Subagent Roster (`Model: "inherit"`)
 
-Use `define_subagent` / `invoke_subagent` with `Model: "inherit"` and parallel fan-out + reactive wakeup (never poll in a loop). Use the built-in `image-generator` subagent for reference image exploration and standalone hi-res icon/segment regeneration.
+Use `define_subagent` / `invoke_subagent` with `Model: "inherit"` and parallel fan-out + reactive wakeup (never poll in a loop). Use `image-generator` (or a fallback backend in [image-gen-backends.md](./references/image-gen-backends.md)) for reference exploration and hi-res asset regeneration.
 
 | Role | Access | Responsibility |
 | :--- | :--- | :--- |
 | `paper-cartographer` | Read | Map PDF, `.tex`, `.bib`, existing figures, notation, column width, and data/code availability. |
-| `exemplar-scout-2026` | Read + Web | Gather 2026 top-venue & best-paper exemplars for layout, typography, palette, and placement. |
-| `style-synthesizer` | Write | Lock unified `fig_work/style_guide.md` and `fig_work/palette.json`. |
+| `exemplar-scout` | Read + Web | Gather **current-year** top-venue/best-paper exemplars (+ optional `REFERENCE_PAPERS_DIR`), saving visual **figure snapshots** in `fig_work/exemplars/` with license/policy metadata. |
+| `style-synthesizer` | Write | Inspect exemplar snapshots (+ optional `REFERENCE_IMAGES_DIR`) and lock `fig_work/style_guide.md` + `fig_work/palette.json`. |
 | `figure-architect` | Write | Assign figure actions (`KEEP`/`UPGRADE`/`REPLACE`/`NEW`/`REMOVE_REDUNDANT`), placement, sizing, and specs. |
 | `description-auditor` | Read | Verify specs against paper text/notation and enforce Data/Code Integrity & safe-removal rules. |
-| `reference-visualizer` | `image-generator` | Generate reference images and regenerate blurry cropped icons/segments standalone in high resolution. |
+| `reference-visualizer` | `image-generator` / backend | Generate reference images and regenerate blurry cropped icons/segments standalone in high resolution (or emit manual ChatGPT/Gemini prompts & wait if no API/tool is available). |
 | `drawio-engineer` | Write + CLI | Crop/clean reference assets, author editable `.drawio` XML (importing `palette.json`), and export via `export_drawio.sh`. |
 | `visual-critic` | Read (Vision) | Audit reference images, cropped asset sharpness, and draw.io PNG previews against spec & visual rubric. |
 | `latex-integrator` | Write + CLI | Integrate PDFs into `.tex`, run `audit_tex_diff.py`, compile, and render pages. |
@@ -43,11 +43,11 @@ Use `define_subagent` / `invoke_subagent` with `Model: "inherit"` and parallel f
 
 ## Execution Phases
 
-Stage all intermediate work under `fig_work/` (leaving paper prose untouched).
+Stage all intermediate work under `fig_work/` (leaving paper prose untouched). Accept optional `REFERENCE_IMAGES_DIR` and `REFERENCE_PAPERS_DIR` inputs when provided.
 
-1. **Phase 0 — Baseline Freeze & Tool Check**: Verify `drawio`, LaTeX compiler, `pdftoppm`, `pdfinfo`, and `python3`. Copy original `.tex` files and figures to `fig_work/baseline/`.
+1. **Phase 0 — Baseline Freeze & Tool Check**: Verify `drawio`, LaTeX compiler, `pdftoppm`, `pdfinfo`, `python3`, current year (`date +%Y`), and available image-gen backend ([image-gen-backends.md](./references/image-gen-backends.md)). Copy original `.tex` files and figures to `fig_work/baseline/`.
 2. **Phase 1 — Paper Inspection**: Run `paper-cartographer` to write `fig_work/paper_map.md` (structure, exact notation, existing figures & `\ref` sites, `\columnwidth`/`\textwidth`, Data/Code verdict).
-3. **Phase 2 — 2026 Exemplar Design Study**: Fan out `exemplar-scout-2026` agents; read [design-and-typography.md](./references/design-and-typography.md). Synthesize `fig_work/style_guide.md` + `fig_work/palette.json`.
+3. **Phase 2 — Current-Year Exemplar Design Study**: Fan out `exemplar-scout` agents; save actual visual **figure snapshots** in `fig_work/exemplars/` with `sources.md` (reuse icons **only** under permissive CC0/CC-BY/MIT/public-domain licenses allowed by venue policy; never copy copyrighted artwork verbatim). Read [design-and-typography.md](./references/design-and-typography.md) and synthesize `fig_work/style_guide.md` + `fig_work/palette.json`.
 4. **Phase 3 — Figure Plan & Audited Descriptions**: Run `figure-architect` -> `fig_work/figure_plan.md`. Assign each figure one justified action:
    - `KEEP`: already publication-grade, **or** empirical/data-driven when raw data/code are unavailable (never guess/rebuild missing data).
    - `UPGRADE`: sound core message/structure, needs draw.io polish (palette, typography, alignment, crispness).
@@ -55,10 +55,10 @@ Stage all intermediate work under `fig_work/` (leaving paper prose untouched).
    - `NEW`: a problem-statement, overview, taxonomy, method, or worked-example diagram materially improves readability.
    - `REMOVE_REDUNDANT`: duplicates another figure or adds clutter — if referenced in prose, either merge into a remaining figure and redirect `\ref{}` (zero prose edits) or pause for author approval before deleting.
    Gate with `description-auditor` using Gate A of [audit-checklists.md](./references/audit-checklists.md). Do **not** generate images until 100% of specs pass.
-5. **Phase 4 — Reference Image Exploration**: Fan out `reference-visualizer` per figure; audit composition, palette conservation, and clarity with `visual-critic`.
+5. **Phase 4 — Reference Image Exploration**: Fan out `reference-visualizer` per figure (built-in `image-generator` or any backend in [image-gen-backends.md](./references/image-gen-backends.md)); audit composition, palette conservation, and clarity with `visual-critic`.
 6. **Phase 5 — Editable draw.io Production & Asset Extraction**: Read [drawio-production.md](./references/drawio-production.md). Fan out `drawio-engineer` per figure:
    - Crop icons, visual segments, or design motifs from approved reference images and remove backgrounds cleanly (alpha transparency).
-   - Check sharpness of every cropped asset; if blurry or pixelated, call `reference-visualizer` (`image-generator`) to regenerate that specific asset standalone in high resolution (or vectorize cleanly) before embedding via base64 data URI.
+   - Check sharpness of every cropped asset; if blurry or pixelated, call `reference-visualizer` to regenerate that specific asset standalone in high resolution (or vectorize cleanly) before embedding via base64 data URI.
    - Keep all text, boxes, frames, arrows, equations, and legends as native editable `.drawio` vector objects. Export with:
      ```bash
      bash scripts/export_drawio.sh fig_work/drawio/<fig>.drawio fig_work/exports <fig> --border 8 --scale 3
@@ -73,6 +73,7 @@ Stage all intermediate work under `fig_work/` (leaving paper prose untouched).
 ## References & Prompt Template
 
 - Ready-to-paste Gemini 4 Neon (`xhigh`) orchestration prompt: [orchestration-prompt.md](./references/orchestration-prompt.md)
-- Design, palette, typography & 2026 study rubric: [design-and-typography.md](./references/design-and-typography.md)
+- Design, palette, typography & current-year exemplar study rubric: [design-and-typography.md](./references/design-and-typography.md)
 - Editable `.drawio` XML & export guide: [drawio-production.md](./references/drawio-production.md)
+- Image-gen backends (HF/Colab/Kaggle MCP, AI Studio, OpenRouter, Venice, manual handoff): [image-gen-backends.md](./references/image-gen-backends.md)
 - Gate A/B/C audit checklists: [audit-checklists.md](./references/audit-checklists.md)

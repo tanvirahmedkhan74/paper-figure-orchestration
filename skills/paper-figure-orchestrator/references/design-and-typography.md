@@ -1,10 +1,13 @@
-# Academic Figure Design, Typography & 2026 Exemplar Study Guide
+# Academic Figure Design, Typography & Current-Year Exemplar Study Guide
 
 Reference criteria synthesized from `figures4papers` (`scientific-figure-making`), Google Research **PaperBanana** (Stylist/Critic), **AutoFigure / AutoFigure-Edit** (ICLR 2026), and `scientific-schematics` journal standards.
 
-## 1. 2026 Exemplar Study Rubric
+## 1. Current-Year Exemplar Study Rubric
 
-When scouting recent (2026) top-tier publications (e.g., NeurIPS, ICML, ICLR, CVPR, ACL/EMNLP, Nature, Nature Machine Intelligence, Science, IEEE TPAMI — prioritizing Best / Outstanding Paper award winners and venue-matched papers):
+When scouting recent publications (**current year**, resolved via `date +%Y`, optionally extending 1 year back — plus any user-supplied `REFERENCE_PAPERS_DIR` PDFs and `REFERENCE_IMAGES_DIR` screenshots) from top-tier venues (e.g., NeurIPS, ICML, ICLR, CVPR, ACL/EMNLP, Nature, Nature Machine Intelligence, Science, IEEE TPAMI — prioritizing Best / Outstanding Paper award winners and venue-matched papers):
+
+- **Capture actual visual snapshots (not text notes only)**: Save representative figure crops/screenshots into `fig_work/exemplars/` (with source paper title, venue, year, URL/DOI, and license noted in `fig_work/exemplars/sources.md`) so the style synthesizer, architect, and visual critic can inspect real layout rhythm, whitespace, color balance, and arrow proportions visually.
+- **License & venue-policy rule for icon/motif reuse**: Studying design principles (palette, spacing, hierarchy, arrow style) is always fair. **Never copy copyrighted figures, logos, or journal artwork verbatim.** Only reuse an icon or visual graphic directly if its source license explicitly permits reuse (e.g., **CC0, CC-BY with attribution, MIT, or public domain**) and it complies with the target journal/conference policy — otherwise **redraw/regenerate an original clean equivalent** matching your locked palette.
 
 Record concrete visual observations—never vague praise:
 - **Layout grammar**: Left-to-right pipeline, top-down hierarchy, hub-and-spoke, matrix/grid comparison, swimlanes, or zoom-in inset callout.
