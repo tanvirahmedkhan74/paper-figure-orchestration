@@ -75,5 +75,5 @@ Stage all intermediate work under `fig_work/` (leaving paper prose untouched). A
 - Ready-to-paste Gemini 4 Neon (`xhigh`) orchestration prompt: [orchestration-prompt.md](./references/orchestration-prompt.md)
 - Design, palette, typography & current-year exemplar study rubric: [design-and-typography.md](./references/design-and-typography.md)
 - Editable `.drawio` XML & export guide: [drawio-production.md](./references/drawio-production.md)
-- Image-gen backends (HF/Colab/Kaggle MCP, AI Studio, OpenRouter, Venice, manual handoff): [image-gen-backends.md](./references/image-gen-backends.md)
+- Image-gen backends (HF/Colab/Kaggle MCP, RunPod/SSH GPU, AI Studio, OpenRouter, Venice, manual handoff): [image-gen-backends.md](./references/image-gen-backends.md)
 - Gate A/B/C audit checklists: [audit-checklists.md](./references/audit-checklists.md)

@@ -166,7 +166,7 @@ Use `paper-figure-orchestrator` on this paper:
 - CODE_OR_DATA_PATH: <path/to/code_or_data or NONE>
 - REFERENCE_IMAGES_DIR: <optional path to admired diagrams/sketches/icons or NONE>
 - REFERENCE_PAPERS_DIR: <optional path to admired paper PDFs for style study or NONE>
-- IMAGE_GEN_BACKEND: <auto | builtin | aistudio | openrouter | venice | hf_local | colab_mcp | kaggle_mcp | manual_handoff>
+- IMAGE_GEN_BACKEND: <auto | builtin | aistudio | openrouter | venice | hf_local | colab_mcp | kaggle_mcp | remote_gpu_ssh | manual_handoff>
 
 Constraints:
 - Do NOT alter paper prose at any cost (verify with audit_tex_diff.py).
@@ -190,6 +190,7 @@ You don't need an expensive plan to generate reference blueprints or crisp isola
 - **Google AI Studio / Gemini API (`GEMINI_API_KEY`)**: Works in OpenCode (`/connect Google`) and scripts using native Gemini image models (legacy standalone Imagen models were shut down in mid-2026). **Caveat**: AI Studio's *text* models have a free tier, while native *image generation* endpoints commonly return `limit: 0` without a billing profile attached.
 - **OpenRouter / Venice AI**: OpenRouter Unified Image API (`POST /api/v1/images`) across Flux/OpenAI/Google/Recraft/Qwen, or Venice AI (privacy-first, OpenAI-compatible `POST /api/v1/images/generations`).
 - **Free Local / Cloud GPU**: Local Hugging Face `diffusers` (or browser WebGPU `Diffusers.js`), or **Google Colab MCP (`colab-mcp`) / VS Code Colab / Kaggle MCP (`kaggle-mcp`)** driven by your agent.
+- **SSH to RunPod / Remote GPU Desktop**: Run Hugging Face `diffusers` (or ComfyUI/API over SSH tunnel) on your own remote GPU box or RunPod pod via `~/.ssh/config` host alias, pull outputs back with `scp`/`rsync` (never commit hosts/keys; stop metered pods when done).
 - **Zero-API Manual Handoff**: No API key or GPU? The agent outputs exact copy-paste prompts (plus target paths & locked palette hex codes) for free **ChatGPT / Gemini web UI**, pauses cleanly, and resumes once you drop the generated PNGs into `fig_work/`.
 
 ### Standalone Helper Scripts

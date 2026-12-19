@@ -31,7 +31,7 @@ Use subagents only when delegation is available and authorized; otherwise execut
    - `NEW`: problem-statement, overview, taxonomy, method, or qualitative worked-example diagram where readability benefits.
    - `REMOVE_REDUNDANT`: duplicates another figure or hurts visual flow — either merge into a remaining figure and redirect `\ref{}` (zero prose edits) or pause for author approval before deleting a prose-referenced figure.
    Include placement anchor, width/aspect ratio, element inventory, exact paper labels, arrow meanings, caption, and palette token mapping. Audit every spec against `main.tex`/`main.pdf` using Gate A of [references/audit-checklists.md](references/audit-checklists.md). Do not generate images until all specs pass.
-5. **Reference Exploration (Optional Visual Blueprint)**: Use your built-in image tool or any backend from [references/image-gen-backends.md](references/image-gen-backends.md) (AI Studio with quota check, OpenRouter, Venice AI, local HF `diffusers`, Colab/Kaggle MCP, or zero-API manual handoff prompts for ChatGPT/Gemini free web UI where you print exact prompts + target paths and wait cleanly) to generate academic reference images obeying `style_guide.md`.
+5. **Reference Exploration (Optional Visual Blueprint)**: Use your built-in image tool or any backend from [references/image-gen-backends.md](references/image-gen-backends.md) (AI Studio with quota check, OpenRouter, Venice AI, local HF `diffusers`, Colab/Kaggle MCP, SSH to RunPod/remote GPU, or zero-API manual handoff prompts for ChatGPT/Gemini free web UI where you print exact prompts + target paths and wait cleanly) to generate academic reference images obeying `style_guide.md`.
 6. **Editable draw.io Production, Asset Extraction & Visual Critique**: Follow [references/drawio-production.md](references/drawio-production.md):
    - Crop useful icons, visual segments, or design motifs from approved reference images into `fig_work/assets/<fig>/` with clean alpha transparency.
    - Inspect sharpness at display scale and 3x zoom; if any cropped element looks blurry or pixelated, regenerate that cropped part standalone in high resolution (or vectorize cleanly) before embedding via base64 data URI.
@@ -54,5 +54,5 @@ Method principles adapt patterns from `figures4papers` (`scientific-figure-makin
 
 - Design, palette, typography & current-year exemplar study rubric: [references/design-and-typography.md](references/design-and-typography.md)
 - Editable `.drawio` XML & CLI export: [references/drawio-production.md](references/drawio-production.md)
-- Image-gen backends (HF/Colab/Kaggle MCP, AI Studio, OpenRouter, Venice, manual handoff): [references/image-gen-backends.md](references/image-gen-backends.md)
+- Image-gen backends (HF/Colab/Kaggle MCP, RunPod/SSH GPU, AI Studio, OpenRouter, Venice, manual handoff): [references/image-gen-backends.md](references/image-gen-backends.md)
 - Gate A/B/C audit rubrics: [references/audit-checklists.md](references/audit-checklists.md)

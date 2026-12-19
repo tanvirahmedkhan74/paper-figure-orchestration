@@ -101,7 +101,7 @@ Execute these phases sequentially, fanning out subagents in parallel within each
 - Present a concise checkpoint summary (artifact `fig_work/figure_plan.md`) if major structural additions/removals need user confirmation; otherwise proceed cleanly.
 
 ### Phase 4 — AI Reference Image Exploration & Review
-- For each figure needing visual exploration, dispatch `reference-visualizer` in parallel (using built-in `image-generator` or any configured backend from `references/image-gen-backends.md`, including Hugging Face/Colab/Kaggle MCP, OpenRouter, Venice AI, AI Studio with billing-quota check, or zero-API manual handoff prompts for ChatGPT/Gemini web UI) to generate high-quality academic reference images obeying `style_guide.md` and the audited spec (clean white background, flat academic vector look, restrained palette, legible layout, zero pseudo-charts).
+- For each figure needing visual exploration, dispatch `reference-visualizer` in parallel (using built-in `image-generator` or any configured backend from `references/image-gen-backends.md`, including Hugging Face/Colab/Kaggle MCP, RunPod/SSH GPU, OpenRouter, Venice AI, AI Studio with billing-quota check, or zero-API manual handoff prompts for ChatGPT/Gemini web UI) to generate high-quality academic reference images obeying `style_guide.md` and the audited spec (clean white background, flat academic vector look, restrained palette, legible layout, zero pseudo-charts).
 - Visually inspect each reference image with `visual-critic` to verify composition, visual hierarchy, color harmony across the entire figure set, and suitability as both a draw.io blueprint and an icon/segment asset source. Refine prompts/regenerations if a reference misses key structure or palette harmony.
 
 ### Phase 5 — Final Production in Editable draw.io (AutoFigure-Edit / PaperBanana Loop)
@@ -133,7 +133,7 @@ Execute these phases sequentially, fanning out subagents in parallel within each
 - CODE_OR_DATA_PATH: {{path_or_NONE}}
 - REFERENCE_IMAGES_DIR: {{optional_path_to_reference_images_or_NONE}}
 - REFERENCE_PAPERS_DIR: {{optional_path_to_reference_paper_pdfs_or_NONE}}
-- IMAGE_GEN_BACKEND: {{auto_or_builtin|aistudio|openrouter|venice|hf_local|colab_mcp|kaggle_mcp|manual_handoff}}
+- IMAGE_GEN_BACKEND: {{auto_or_builtin|aistudio|openrouter|venice|hf_local|colab_mcp|kaggle_mcp|remote_gpu_ssh|manual_handoff}}
 - SPECIAL_CONSTRAINTS: {{page_limit_or_user_preferences}}
 </runtime_input>
 
